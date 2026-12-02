@@ -1,37 +1,75 @@
-# Sistema de Vendas de Passagens Terrestres
+# React + TypeScript + Vite
 
-Aplicação Streamlit conectada ao Supabase/PostgreSQL. O banco deve conter as
-tabelas, regras de negócio, gatilhos, `vw_compra`, `vw_veiculo` e a função
-`realizar_compra` do projeto.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Executar localmente
+Currently, two official plugins are available:
 
-1. Configure `.streamlit/secrets.toml` com `SUPABASE_URL` e
-   `SUPABASE_PUBLISHABLE_KEY` (ou `SUPABASE_KEY`).
-2. No PowerShell, na pasta do projeto:
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-   ```powershell
-   .\.venv\Scripts\streamlit.exe run app.py
-   ```
+## React Compiler
 
-3. Para habilitar os cinco relatórios, execute
-   [`database/relatorios.sql`](database/relatorios.sql) no SQL Editor do
-   Supabase antes de abrir a página Relatórios SQL.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Páginas
+## Expanding the ESLint configuration
 
-- **Dashboard:** indicadores e próximas partidas com assentos livres/ocupados.
-- **Comprar passagem:** busca de viagem, mapa de assentos, carrinho para vários
-  passageiros e emissão atômica por `realizar_compra`.
-- **Gerenciar compras:** consulta, alteração de compras/passagens e testes
-  explícitos dos bloqueios de auditoria.
-- **Cadastros CRUD:** operações nas nove tabelas. Compras e passagens são
-  incluídas pelo fluxo de venda para preservar a atomicidade.
-- **Relatórios SQL:** cinco consultas executadas em views/função PostgreSQL,
-  com SQL exibido e exportação CSV.
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-Os campos usados pelas telas seguem o contrato já utilizado pelo app e pela
-especificação (`codigo_catalogo`, `num_viagem`, `numero_assento`,
-`cpf_comprador`, `forma_pagto`, entre outros). Se o schema implantado usar
-nomes diferentes, ajuste os campos correspondentes antes de executar a view
-SQL.
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
+```
+
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
+```
